@@ -1,5 +1,7 @@
 import type { Product } from '../data/products.ts';
+import { useCart } from '../cart/store.ts';
 export function ProductCard({ product }: { product: Product }) {
+  const { addItem } = useCart();
   return (
     <>
       <div className="product-card-img">
@@ -9,12 +11,9 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="product-card-body">
         <div className="product-card-top">
           <h3 className="product-card-title">{product.title}</h3>
-          <span className="product-card-price">{product.price}</span>
+          <span className="product-card-price">${product.price}</span>
         </div>
-        {/*<p className="product-card-desc">*/}
-        {/*    {product.description}*/}
-        {/*</p>*/}
-        <button type="button" className="add-to-cart-btn">
+        <button type="button" className="add-to-cart-btn" onClick={() => addItem(product.id)}>
           Add to cart
         </button>
       </div>

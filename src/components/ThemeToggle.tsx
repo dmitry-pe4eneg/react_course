@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { ThemeContext } from '../context/ThemeContext';
+import { ThemeContext } from '../theme/ThemeContext';
 
 export function ThemeToggle() {
   const context = useContext(ThemeContext);
@@ -8,15 +8,15 @@ export function ThemeToggle() {
     throw new Error('ThemeToggle must be used within ThemeContext.Provider');
   }
 
-  const { theme, setTheme } = context;
+  const { theme, updateTheme } = context;
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    updateTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
   return (
     <button type="button" onClick={toggleTheme} aria-label="Toggle theme">
-      {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+      Switch to {theme === 'light' ? 'Dark 🌙' : 'Light ☀️'}
     </button>
   );
 }
