@@ -12,7 +12,7 @@ export function CartTable() {
   const cartItems: CartItem[] = getCartItems(items);
   const totalCount = calculateCartCount(cartItems);
   const totalAmount = calculateCartTotal(cartItems);
-  if (!cartItems.length) return <p>Your cart is empty</p>;
+  if (cartItems.length === 0) return <p>Your cart is empty</p>;
 
   return (
     <table className="cart-table">
@@ -36,8 +36,12 @@ export function CartTable() {
       <tfoot>
         <tr>
           <td aria-label="empty"></td>
-          <td className="text-center">{totalCount}</td>
-          <td className="text-right">${totalAmount}</td>
+          <td className="text-center" aria-label="Total count">
+            {totalCount}
+          </td>
+          <td className="text-right" aria-label="Total amount">
+            ${totalAmount}
+          </td>
         </tr>
       </tfoot>
     </table>
