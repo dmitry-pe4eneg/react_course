@@ -1,7 +1,7 @@
 import type { Product } from '../data/products.ts';
 import { useCart } from '../cart/store.ts';
 export function ProductCard({ product }: { product: Product }) {
-  const { addItem } = useCart();
+  const addItem = useCart((state) => state.addItem);
   return (
     <>
       <div className="product-card-img">

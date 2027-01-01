@@ -7,7 +7,7 @@ import {
 } from '../cart/cart.ts';
 
 export function CartButton() {
-  const { items } = useCart();
+  const items = useCart((state) => state.items);
   const cartItems: CartItem[] = getCartItems(items);
   const totalCount = calculateCartCount(cartItems);
   const totalAmount = calculateCartTotal(cartItems);

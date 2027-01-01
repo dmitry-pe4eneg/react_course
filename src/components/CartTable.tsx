@@ -8,7 +8,10 @@ import {
 } from '../cart/cart.ts';
 
 export function CartTable() {
-  const { items, addItem, reduceItem } = useCart();
+  //const { items, addItem, reduceItem } = useCart(state);
+  const items = useCart((s) => s.items);
+  const addItem = useCart((s) => s.addItem);
+  const reduceItem = useCart((s) => s.reduceItem);
   const cartItems: CartItem[] = getCartItems(items);
   const totalCount = calculateCartCount(cartItems);
   const totalAmount = calculateCartTotal(cartItems);
